@@ -63,7 +63,7 @@ def need_parens(child: Node, op: str, is_right: bool) -> bool:
     if op == "neg":
         return pre <= P_NEG
 
-    if is_right and op == "neg":
+    if is_right and child.op == "neg":
         return True
 
     p = P_MUL if op in ('*', '/') else P_ADD
@@ -238,7 +238,7 @@ def parse_infix(s: str) -> Node:
 # --------------------------------------------------------------- 演示
 if __name__ == "__main__":
     cases = [
-        ("a+b*c", "a+b*c"),
+        ("a-(b+c)", "a-(b+c)"),
         ("(a+b)*c", "(a+b)*c"),
         ("a-(b-c)", "a-(b-c)"),
         ("(a-b)-c", "a-b-c"),

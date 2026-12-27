@@ -1,0 +1,84 @@
+"""
+给定边类、邻接表类和邻接表图类即上算法中实现的四个方法函数，本题要求实现邻接表图的深度优先遍历的对应函数
+"""
+from queue import Queue
+
+
+# 算法7-11，7-12 DFS
+class EdgeNode:
+    def __init__(self, dest, weight):
+        self.dest = dest  # 边的另一端点编号
+        self.weight = weight  # 权重
+        self.next = None  # 线性表中下一个元素的位置
+
+class HeadNode:
+    def __init__(self):
+        self.adj = None  # 邻接表头指针
+        self.data = None  # 存储顶点信息
+
+def InitGraph(kMaxVertex, directed):
+    graph = { #用字典作为图的存储结构
+        'n_verts': 0, # 顶点数
+        'm_edges': 0, ## 边数
+        'ver_list': [HeadNode() for _ in range(kMaxVertex)],# 存储顶点邻接表
+        'directed': directed  # True为有向图，False为无向图
+    }
+    return graph
+
+#算法7-7: 返回图中顶点的第一个邻接顶点 FirstAdjVert(graph,v)
+def FirstAdjVert(graph, v):
+    pass
+
+#算法7-8: 判断边是否存在  ExistEdge(graph, u, v)
+def ExistEdge(graph, u, v):
+    pass
+
+#算法7-9: 向图中插入边 InsertEdge(graph, u,v,weight)
+def InsertEdge(graph, u, v, weight):
+    if not ExistEdge(graph, u, v):
+        p = EdgeNode(v, weight)
+        p.next = graph['ver_list'][u].adj
+        graph['ver_list'][u].adj = p
+        graph['m_edges'] += 1
+        if not graph['directed']:
+            p = EdgeNode(u, weight)
+            p.next = graph['ver_list'][v].adj
+            graph['ver_list'][v].adj = p
+
+def Visit(graph, v):
+    print(graph['ver_list'][v].data, end=' ')
+
+def DFSv(graph, v, visited):
+    Visit(graph, v)
+    visited[v] = True
+    p = graph['ver_list'][v].adj
+    while p:
+        if not visited[p.dest]:
+            DFSv(graph, p.dest, visited)
+        p = p.next
+
+def DFS(graph):
+    visited = [False] * graph['n_verts']
+    for v in range(graph['n_verts']):
+        if not visited[v]:
+            DFSv(graph, v, visited)
+            print()
+
+def BuildGraph():
+    kMaxVertex = int(input())
+    graph = InitGraph(kMaxVertex, False)
+    n, m = map(int, input().split()) #n:顶点数;m:边数
+    data = input().split()
+    for v in range(n):
+        graph['ver_list'][v].data = data[v]
+        graph['n_verts'] += 1
+    for _ in range(m):
+        u, v, weight = map(int, input().split())
+        InsertEdge(graph, u, v, weight)
+    return graph
+
+def main():
+    graph = BuildGraph()
+    DFS(graph)
+
+main()
